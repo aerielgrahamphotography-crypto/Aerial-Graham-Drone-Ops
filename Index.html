@@ -1,0 +1,1046 @@
+
+  Graham Drone Ops — Multi‑Service Shot Lists
+
+    :root{
+      --bg:#1a1a2e;
+      --card:#16213e;
+      --card2:#0f3460;
+      --text:#e6e6f0;
+      --muted:#a9b0c3;
+      --accent:#00bcd4;
+      --danger:#ff4d6d;
+      --ok:#3ddc97;
+      --line:rgba(255,255,255,.10);
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius:14px;
+      --radius2:10px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      background: radial-gradient(1200px 800px at 15% 10%, rgba(0,188,212,.16), transparent 55%),
+                  radial-gradient(900px 650px at 85% 25%, rgba(61,220,151,.10), transparent 55%),
+                  radial-gradient(1000px 700px at 40% 90%, rgba(255,77,109,.10), transparent 55%),
+                  var(--bg);
+      color:var(--text);
+    }
+
+    .wrap{max-width:1100px;margin:0 auto;padding:18px 16px 54px}
+
+    header{
+      display:flex;gap:14px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;
+      padding:18px 16px;
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      background: linear-gradient(180deg, rgba(22,33,62,.92), rgba(15,52,96,.55));
+      box-shadow: var(--shadow);
+      position:sticky; top:12px; z-index:20;
+      backdrop-filter: blur(10px);
+    }
+
+    .brand{display:flex;flex-direction:column;gap:4px}
+    .brand .title{
+      letter-spacing:.14em;
+      font-weight:800;
+      font-size:18px;
+      color:#f3f7ff;
+      text-transform:uppercase;
+    }
+    .brand .tag{
+      color:var(--muted);
+      font-size:13px;
+      letter-spacing:.04em;
+    }
+
+    .controls{
+      display:flex; gap:10px; flex-wrap:wrap; align-items:center; justify-content:flex-end;
+    }
+
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+    select{
+      appearance:none;
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:600;
+      outline:none;
+      min-width: 230px;
+    }
+    select:focus{border-color: rgba(0,188,212,.65); box-shadow: 0 0 0 4px rgba(0,188,212,.12)}
+
+    .btn{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:700;
+      letter-spacing:.01em;
+      cursor:pointer;
+      transition: transform .06s ease, background .15s ease, border-color .15s ease;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{background: rgba(255,255,255,.10)}
+    .btn:active{transform: translateY(1px)}
+    .btn.primary{border-color: rgba(0,188,212,.45); background: rgba(0,188,212,.14)}
+    .btn.primary:hover{background: rgba(0,188,212,.18)}
+    .btn.danger{border-color: rgba(255,77,109,.45); background: rgba(255,77,109,.14)}
+    .btn.danger:hover{background: rgba(255,77,109,.18)}
+    .btn.ok{border-color: rgba(61,220,151,.45); background: rgba(61,220,151,.12)}
+    .btn.ok:hover{background: rgba(61,220,151,.16)}
+
+    .meta{
+      display:flex; gap:12px; flex-wrap:wrap; align-items:center; justify-content:flex-end;
+      color:var(--muted); font-size:12px;
+    }
+    .pill{
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.18);
+      border-radius:999px;
+      padding:7px 10px;
+      display:flex; gap:8px; align-items:center;
+    }
+    .dot{width:8px;height:8px;border-radius:999px;background:var(--accent);box-shadow:0 0 0 3px rgba(0,188,212,.12)}
+    .mono{font-family:var(--mono)}
+    .accent{color:var(--accent)}
+
+    .panel{
+      margin-top:16px;
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(22,33,62,.75);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+
+    .panelTop{
+      padding:14px 14px 12px;
+      display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;
+      border-bottom:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(15,52,96,.55), rgba(22,33,62,.35));
+    }
+
+    .panelTop .left{display:flex;flex-direction:column;gap:6px}
+    .h{
+      font-weight:900;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+      font-size:13px;
+      color:#f3f7ff;
+    }
+    .sub{color:var(--muted);font-size:12px}
+
+    .bar{
+      width: 280px;
+      max-width: 80vw;
+      height: 12px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .bar > i{
+      display:block;height:100%;
+      width:0%;
+      background: linear-gradient(90deg, var(--accent), rgba(61,220,151,.95));
+      border-right: 1px solid rgba(255,255,255,.18);
+      transition: width .25s ease;
+    }
+
+    .grid{
+      display:flex; flex-direction:column; gap:10px;
+      padding:12px 12px 16px;
+    }
+
+    details.cat{
+      border:1px solid var(--line);
+      border-radius: var(--radius2);
+      background: rgba(15,52,96,.28);
+      overflow:hidden;
+    }
+    details.cat[open]{background: rgba(15,52,96,.34)}
+    summary.catSum{
+      list-style:none;
+      cursor:pointer;
+      padding:12px 12px;
+      display:flex;align-items:center;justify-content:space-between;gap:12px;
+      user-select:none;
+    }
+    summary.catSum::-webkit-details-marker{display:none}
+
+    .catTitle{display:flex;flex-direction:column;gap:3px}
+    .catTitle .name{
+      font-weight:900;
+      letter-spacing:.02em;
+      color:#f3f7ff;
+      font-size:14px;
+    }
+    .catTitle .count{color:var(--muted);font-size:12px}
+
+    .catRight{display:flex;align-items:center;gap:10px}
+    .chev{
+      width:10px;height:10px;
+      border-right:2px solid rgba(243,247,255,.8);
+      border-bottom:2px solid rgba(243,247,255,.8);
+      transform: rotate(-45deg);
+      transition: transform .18s ease;
+      opacity:.9;
+    }
+    details[open] .chev{transform: rotate(45deg)}
+    .catBar{width:150px;height:10px;border-radius:999px;border:1px solid var(--line);background: rgba(0,0,0,.25); overflow:hidden}
+    .catBar i{display:block;height:100%;width:0%;background: linear-gradient(90deg, rgba(0,188,212,.95), rgba(0,188,212,.35)); transition: width .25s ease}
+
+    .shots{
+      border-top:1px solid var(--line);
+      padding: 6px 10px 10px;
+      display:flex;flex-direction:column;gap:6px;
+      animation: fadeIn .18s ease;
+    }
+    @keyframes fadeIn{from{opacity:.25;transform: translateY(-2px)}to{opacity:1;transform: translateY(0)}}
+
+    .shot{
+      display:flex; gap:10px; align-items:flex-start; justify-content:space-between;
+      padding:10px 10px;
+      border:1px solid rgba(255,255,255,.08);
+      background: rgba(0,0,0,.16);
+      border-radius: 12px;
+    }
+    .shot:hover{border-color: rgba(0,188,212,.25)}
+    label.cb{
+      display:flex; gap:10px; align-items:flex-start; cursor:pointer; flex:1;
+    }
+    input[type="checkbox"]{
+      margin-top:2px;
+      width:18px;height:18px;
+      accent-color: var(--accent);
+      cursor:pointer;
+    }
+    .shotName{font-weight:750; color:#f0f5ff; line-height:1.25}
+    .shotName.done{color: rgba(230,230,240,.72); text-decoration: line-through}
+    .shotMeta{display:flex;align-items:center;gap:8px}
+    .iconBtn{
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border-radius: 10px;
+      padding:8px 10px;
+      cursor:pointer;
+      font-weight:800;
+      font-size:12px;
+      transition: background .15s ease, border-color .15s ease, transform .06s ease;
+      user-select:none;
+    }
+    .iconBtn:hover{background: rgba(255,255,255,.10)}
+    .iconBtn:active{transform: translateY(1px)}
+    .iconBtn.note{border-color: rgba(0,188,212,.30)}
+    .noteMark{
+      display:inline-block;
+      width:9px;height:9px;border-radius:999px;
+      background: rgba(255,255,255,.22);
+      margin-left:6px;
+      border:1px solid rgba(255,255,255,.18);
+      box-shadow:none;
+      vertical-align:middle;
+    }
+    .noteMark.has{background: var(--accent); border-color: rgba(0,188,212,.6); box-shadow: 0 0 0 3px rgba(0,188,212,.12)}
+
+    .footerHelp{
+      margin-top:12px;
+      color:var(--muted);
+      font-size:12px;
+      padding: 0 4px;
+      line-height:1.35;
+    }
+
+    /* Modal */
+    .modalBack{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:18px;
+      z-index:50;
+    }
+    .modalBack.show{display:flex}
+    .modal{
+      width:min(640px, 96vw);
+      border:1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(22,33,62,.98), rgba(15,52,96,.72));
+      box-shadow: 0 20px 60px rgba(0,0,0,.55);
+      overflow:hidden;
+    }
+    .modalTop{
+      display:flex; justify-content:space-between; gap:10px; align-items:center;
+      padding:12px 12px;
+      border-bottom:1px solid var(--line);
+    }
+    .modalTop .t{
+      font-weight:900;
+      font-size:13px;
+      letter-spacing:.05em;
+      text-transform:uppercase;
+      color:#f3f7ff;
+    }
+    .modalBody{padding:12px}
+    textarea{
+      width:100%;
+      min-height:140px;
+      resize:vertical;
+      background: rgba(0,0,0,.18);
+      border:1px solid rgba(255,255,255,.12);
+      border-radius: 12px;
+      padding:10px 10px;
+      color: var(--text);
+      outline:none;
+      line-height:1.35;
+    }
+    textarea:focus{border-color: rgba(0,188,212,.65); box-shadow: 0 0 0 4px rgba(0,188,212,.10)}
+    .modalBottom{
+      padding:12px;
+      border-top:1px solid var(--line);
+      display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap;
+    }
+
+    /* Print */
+    @media print{
+      body{background:#fff;color:#000}
+      header, .controls, .footerHelp, .meta, .modalBack{display:none !important}
+      .wrap{max-width:none;padding:0}
+      .panel{box-shadow:none;border:none}
+      .panelTop{background:#fff;border-bottom:1px solid #ccc}
+      details.cat{page-break-inside:avoid; background:#fff; border:1px solid #ddd}
+      .shot{background:#fff;border:1px solid #eee}
+      .shotName.done{text-decoration:none;color:#000}
+      .catBar, .bar{display:none}
+      summary.catSum{cursor:default}
+    }
+
+    @media (max-width:640px){
+      .bar{width: 220px}
+      .catBar{display:none}
+      select{min-width: 100%}
+      header{top:0;border-radius:0}
+      .wrap{padding-top:10px}
+    }
+
+        GRAHAM DRONE OPS
+        Professional Aerial Solutions
+
+          Export (Copy)
+          Print
+
+          Clear All (Service)
+          Clear Everything
+
+            0/0
+            0%
+
+            Updated:
+            —
+
+            Library:
+            0 shots
+
+          Service
+          Select a service to view categories and shots.
+
+            Shots:
+            0/0
+
+      Tip: tap a category title to expand/collapse. Your progress saves automatically on this device. Use Export to copy a clean text checklist you can paste into notes, a client email, or a job ticket.
+
+        Shot Notes
+        Close
+
+        —
+
+        Delete Note
+        Save Note
+
+    // ---- Embedded data library (7 services) ----
+    const DATA = [
+      {
+        id: "real-estate",
+        name: "Real Estate",
+        tagline: "Listing-ready aerial + cinematic checklist",
+        categories: [
+          { name: "Exterior", shots: [
+            "Front elevation",
+            "Rear elevation",
+            "Side angles",
+            "Driveway/garage",
+            "Neighborhood context",
+            "Street approach"
+          ]},
+          { name: "Interior Prep", shots: [
+            "Establishing wide shots",
+            "Room-to-room transitions",
+            "Detail/accent shots"
+          ]},
+          { name: "Aerial", shots: [
+            "Orbit shots",
+            "Top-down property",
+            "Neighborhood wide",
+            "Street pull-away",
+            "Reveal shots"
+          ]},
+          { name: "Video Cinematic", shots: [
+            "Golden hour exterior",
+            "Slow dolly interior",
+            "Dramatic reveal",
+            "Lifestyle vignettes"
+          ]}
+        ]
+      },
+      {
+        id: "skybrowse",
+        name: "SkyBrowse (Insurance Inspections)",
+        tagline: "Roof + property documentation checklist",
+        categories: [
+          { name: "Roof Assessment", shots: [
+            "North face",
+            "South face",
+            "East face",
+            "West face",
+            "Ridge line",
+            "Valleys/flashing",
+            "Gutters/edges",
+            "Chimneys/vents",
+            "Damage close-ups"
+          ]},
+          { name: "Property Overview", shots: [
+            "Full property top-down",
+            "Front elevation",
+            "Rear elevation",
+            "Each side elevation",
+            "Landscaping/drainage"
+          ]},
+          { name: "Storm Damage", shots: [
+            "Hail impact areas",
+            "Wind damage",
+            "Fallen debris",
+            "Water pooling",
+            "Before/after comparison"
+          ]},
+          { name: "Documentation", shots: [
+            "Address verification",
+            "Date/time stamp shots",
+            "GPS tagged overview",
+            "Measurement reference",
+            "Neighboring properties"
+          ]}
+        ]
+      },
+      {
+        id: "sports",
+        name: "Sports Coverage",
+        tagline: "Pre, during, and post-game coverage checklist",
+        categories: [
+          { name: "Pre-Game", shots: [
+            "Venue wide establishing",
+            "Field/court overview",
+            "Team warmups",
+            "Crowd arrival",
+            "Scoreboard/branding"
+          ]},
+          { name: "Game Action", shots: [
+            "Wide play tracking",
+            "Sideline angles",
+            "Goal/scoring moments",
+            "Player highlights",
+            "Slow-mo replays"
+          ]},
+          { name: "Post-Game", shots: [
+            "Celebration shots",
+            "Crowd reactions",
+            "Field/court aftermath",
+            "Interview setups",
+            "Award ceremonies"
+          ]},
+          { name: "B-Roll", shots: [
+            "Fan closeups",
+            "Concessions/atmosphere",
+            "Mascot/entertainment",
+            "Sunset/lighting mood",
+            "Equipment/detail"
+          ]}
+        ]
+      },
+      {
+        id: "concert-events",
+        name: "Concert/Events",
+        tagline: "Venue + performance + recap coverage checklist",
+        categories: [
+          { name: "Pre-Show", shots: [
+            "Venue/stage setup",
+            "Crowd gathering",
+            "Artist prep/backstage",
+            "Lighting rig detail",
+            "Merch/branding"
+          ]},
+          { name: "Performance", shots: [
+            "Wide stage shots",
+            "Artist closeups",
+            "Crowd energy/waves",
+            "Lighting effects",
+            "Pyro/special FX"
+          ]},
+          { name: "Aerial Shots", shots: [
+            "Venue overhead",
+            "Crowd scale",
+            "Surrounding area",
+            "Golden hour/sunset",
+            "Flyover reveal"
+          ]},
+          { name: "Post-Show", shots: [
+            "Crowd exit",
+            "Teardown",
+            "Artist meet/greet",
+            "Venue empty",
+            "Recap/highlight moments"
+          ]}
+        ]
+      },
+      {
+        id: "family-personal",
+        name: "Family/Personal",
+        tagline: "Portrait + lifestyle + creative coverage checklist",
+        categories: [
+          { name: "Portraits", shots: [
+            "Individual poses",
+            "Couple shots",
+            "Group/family",
+            "Candid moments",
+            "Pet inclusion"
+          ]},
+          { name: "Location Shots", shots: [
+            "Scenic backdrop",
+            "Property/home aerial",
+            "Beach/park establishing",
+            "Urban setting",
+            "Golden hour location"
+          ]},
+          { name: "Action/Lifestyle", shots: [
+            "Playing/activities",
+            "Celebrations",
+            "Dance/movement",
+            "Water/pool fun",
+            "Seasonal activities"
+          ]},
+          { name: "Creative", shots: [
+            "Silhouette shots",
+            "Reflection shots",
+            "Drone selfie top-down",
+            "Shadow play",
+            "Motion blur artistic"
+          ]}
+        ]
+      },
+      {
+        id: "golf",
+        name: "Golf Coverage",
+        tagline: "Course, players, tournament, promo checklist",
+        categories: [
+          { name: "Course Aerials", shots: [
+            "Hole-by-hole flyover",
+            "Tee box establishing",
+            "Fairway tracking",
+            "Green approach",
+            "Hazards/bunkers detail"
+          ]},
+          { name: "Player Shots", shots: [
+            "Tee shot swing",
+            "Fairway approach",
+            "Putting closeup",
+            "Celebration/reaction",
+            "Walking/transition"
+          ]},
+          { name: "Tournament", shots: [
+            "Leaderboard/scoreboard",
+            "Gallery/crowd",
+            "Clubhouse establishing",
+            "Practice range",
+            "Awards ceremony"
+          ]},
+          { name: "Creative/Promo", shots: [
+            "Sunrise/sunset course",
+            "Course logo/branding",
+            "Slow-mo ball flight",
+            "Cart path tracking",
+            "Water feature beauty"
+          ]}
+        ]
+      },
+      {
+        id: "aerial-graham",
+        name: "Aerial Graham (Cinematic/Creative)",
+        tagline: "Landscape, urban, nature, abstract creative checklist",
+        categories: [
+          { name: "Landscape", shots: [
+            "Mountain/valley reveals",
+            "Coastline tracking",
+            "Forest canopy",
+            "Desert/plains wide",
+            "River/waterway follow"
+          ]},
+          { name: "Urban", shots: [
+            "Skyline establishing",
+            "Rooftop perspectives",
+            "Traffic flow timelapse",
+            "Architecture detail",
+            "Night city lights"
+          ]},
+          { name: "Nature", shots: [
+            "Wildlife tracking",
+            "Weather drama",
+            "Seasonal change",
+            "Water features",
+            "Sunrise/sunset golden"
+          ]},
+          { name: "Abstract/Artistic", shots: [
+            "Pattern/texture top-down",
+            "Shadow geometry",
+            "Color contrast",
+            "Motion trails",
+            "Minimalist composition"
+          ]}
+        ]
+      }
+    ];
+
+    // ---- Storage ----
+    const STORAGE_KEY = "gdo_v1_state";
+    const STORAGE_UPDATED_KEY = "gdo_v1_lastUpdated";
+    const STORAGE_OPEN_KEY = "gdo_v1_openCats";
+
+    function nowISO(){
+      return new Date().toISOString();
+    }
+    function formatTimestamp(iso){
+      if(!iso) return "—";
+      const d = new Date(iso);
+      if(String(d) === "Invalid Date") return "—";
+      return d.toLocaleString();
+    }
+
+    function loadState(){
+      try{
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { checks:{}, notes:{} };
+      }catch{
+        return { checks:{}, notes:{} };
+      }
+    }
+    function saveState(state){
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function setUpdated(){
+      localStorage.setItem(STORAGE_UPDATED_KEY, nowISO());
+      updateUpdatedUI();
+    }
+    function getUpdated(){
+      return localStorage.getItem(STORAGE_UPDATED_KEY) || "";
+    }
+
+    function loadOpenCats(){
+      try{
+        const raw = localStorage.getItem(STORAGE_OPEN_KEY);
+        return raw ? JSON.parse(raw) : {};
+      }catch{ return {}; }
+    }
+    function saveOpenCats(openMap){
+      localStorage.setItem(STORAGE_OPEN_KEY, JSON.stringify(openMap));
+    }
+
+    // ---- Helpers ----
+    function keyFor(serviceId, catName, shotName){
+      return serviceId + "||" + catName + "||" + shotName;
+    }
+    function escHtml(s){
+      return String(s)
+        .replaceAll("&","&amp;")
+        .replaceAll("","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+    function clamp(n,min,max){ return Math.max(min, Math.min(max,n)); }
+    function pct(done,total){
+      if(!total) return 0;
+      return Math.round((done/total)*100);
+    }
+
+    // ---- UI elements ----
+    const $serviceSelect = document.getElementById("serviceSelect");
+    const $serviceTitle = document.getElementById("serviceTitle");
+    const $serviceSub = document.getElementById("serviceSub");
+    const $cats = document.getElementById("categories");
+    const $overallBar = document.getElementById("overallBar");
+    const $overallCount = document.getElementById("overallCount");
+    const $overallPct = document.getElementById("overallPct");
+    const $overallShots = document.getElementById("overallShots");
+    const $lastUpdated = document.getElementById("lastUpdated");
+    const $libraryStats = document.getElementById("libraryStats");
+
+    const $exportBtn = document.getElementById("exportBtn");
+    const $printBtn = document.getElementById("printBtn");
+    const $clearServiceBtn = document.getElementById("clearServiceBtn");
+    const $clearAllBtn = document.getElementById("clearAllBtn");
+
+    // Modal
+    const $modalBack = document.getElementById("modalBack");
+    const $closeModalBtn = document.getElementById("closeModalBtn");
+    const $saveNoteBtn = document.getElementById("saveNoteBtn");
+    const $deleteNoteBtn = document.getElementById("deleteNoteBtn");
+    const $noteTextarea = document.getElementById("noteTextarea");
+    const $modalTitle = document.getElementById("modalTitle");
+    const $modalContext = document.getElementById("modalContext");
+
+    let state = loadState();
+    let openCats = loadOpenCats();
+    let currentServiceId = "";
+
+    let noteCtx = null; // { serviceId, catName, shotName, key }
+
+    function updateUpdatedUI(){
+      $lastUpdated.textContent = formatTimestamp(getUpdated());
+    }
+
+    function computeLibraryStats(){
+      let total = 0;
+      for(const s of DATA){
+        for(const c of s.categories) total += c.shots.length;
+      }
+      $libraryStats.textContent = total + " shots";
+    }
+
+    function populateServices(){
+      $serviceSelect.innerHTML = "";
+      for(const s of DATA){
+        const opt = document.createElement("option");
+        opt.value = s.id;
+        opt.textContent = s.name;
+        $serviceSelect.appendChild(opt);
+      }
+    }
+
+    function getServiceById(id){
+      return DATA.find(x => x.id === id) || DATA[0];
+    }
+
+    function ensureStateBuckets(){
+      if(!state.checks) state.checks = {};
+      if(!state.notes) state.notes = {};
+    }
+
+    function countService(service){
+      ensureStateBuckets();
+      let total = 0, done = 0;
+
+      for(const cat of service.categories){
+        for(const shot of cat.shots){
+          total++;
+          const k = keyFor(service.id, cat.name, shot);
+          if(state.checks[k]) done++;
+        }
+      }
+      return { total, done };
+    }
+
+    function countCategory(service, cat){
+      ensureStateBuckets();
+      let total = cat.shots.length, done = 0;
+      for(const shot of cat.shots){
+        const k = keyFor(service.id, cat.name, shot);
+        if(state.checks[k]) done++;
+      }
+      return { total, done };
+    }
+
+    function setCurrentService(id){
+      currentServiceId = id;
+      localStorage.setItem("gdo_v1_currentService", id);
+      render();
+    }
+
+    function getCurrentServiceId(){
+      const saved = localStorage.getItem("gdo_v1_currentService");
+      return saved || DATA[0].id;
+    }
+
+    function render(){
+      ensureStateBuckets();
+      const service = getServiceById(currentServiceId);
+
+      $serviceSelect.value = service.id;
+      $serviceTitle.textContent = service.name;
+      $serviceSub.textContent = service.tagline || "";
+
+      // Overall progress
+      const overall = countService(service);
+      const op = pct(overall.done, overall.total);
+      $overallBar.style.width = op + "%";
+      $overallCount.textContent = overall.done + "/" + overall.total;
+      $overallPct.textContent = op + "%";
+      $overallShots.textContent = overall.done + "/" + overall.total;
+
+      // Categories
+      $cats.innerHTML = "";
+
+      for(const cat of service.categories){
+        const catCounts = countCategory(service, cat);
+        const cp = pct(catCounts.done, catCounts.total);
+
+        const det = document.createElement("details");
+        det.className = "cat";
+        const openKey = service.id + "||" + cat.name;
+        if(openCats[openKey]) det.open = true;
+
+        det.addEventListener("toggle", () => {
+          openCats[openKey] = det.open;
+          saveOpenCats(openCats);
+        });
+
+        const sum = document.createElement("summary");
+        sum.className = "catSum";
+
+        const left = document.createElement("div");
+        left.className = "catTitle";
+        left.innerHTML = '' + escHtml(cat.name) + '' +
+                         '' + catCounts.done + '/' + catCounts.total +
+                         ' complete • ' + cp + '%';
+
+        const right = document.createElement("div");
+        right.className = "catRight";
+        const bar = document.createElement("div");
+        bar.className = "catBar";
+        bar.innerHTML = '';
+        const chev = document.createElement("div");
+        chev.className = "chev";
+        right.appendChild(bar);
+        right.appendChild(chev);
+
+        sum.appendChild(left);
+        sum.appendChild(right);
+
+        const shotsWrap = document.createElement("div");
+        shotsWrap.className = "shots";
+
+        for(const shot of cat.shots){
+          const k = keyFor(service.id, cat.name, shot);
+          const checked = !!state.checks[k];
+          const note = (state.notes && state.notes[k]) ? String(state.notes[k]) : "";
+          const hasNote = note.trim().length > 0;
+
+          const item = document.createElement("div");
+          item.className = "shot";
+
+          const label = document.createElement("label");
+          label.className = "cb";
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = checked;
+          cb.addEventListener("change", () => {
+            state.checks[k] = cb.checked;
+            saveState(state);
+            setUpdated();
+            render(); // simplest: re-render to update counts + bars
+          });
+
+          const name = document.createElement("div");
+          name.className = "shotName" + (checked ? " done" : "");
+          name.textContent = shot;
+
+          label.appendChild(cb);
+          label.appendChild(name);
+
+          const meta = document.createElement("div");
+          meta.className = "shotMeta";
+
+          const noteBtn = document.createElement("button");
+          noteBtn.className = "iconBtn note";
+          noteBtn.type = "button";
+          noteBtn.innerHTML = 'Notes';
+          noteBtn.addEventListener("click", () => openNoteModal(service, cat, shot));
+
+          meta.appendChild(noteBtn);
+
+          item.appendChild(label);
+          item.appendChild(meta);
+
+          shotsWrap.appendChild(item);
+        }
+
+        det.appendChild(sum);
+        det.appendChild(shotsWrap);
+        $cats.appendChild(det);
+      }
+
+      updateUpdatedUI();
+    }
+
+    // ---- Notes modal ----
+    function openNoteModal(service, cat, shot){
+      const k = keyFor(service.id, cat.name, shot);
+      noteCtx = { serviceId: service.id, catName: cat.name, shotName: shot, key: k };
+
+      const existing = (state.notes && state.notes[k]) ? String(state.notes[k]) : "";
+      $modalTitle.textContent = "Shot Notes";
+      $modalContext.textContent = service.name + "  •  " + cat.name + "  •  " + shot;
+      $noteTextarea.value = existing;
+
+      $modalBack.classList.add("show");
+      setTimeout(()=> $noteTextarea.focus(), 0);
+    }
+
+    function closeModal(){
+      $modalBack.classList.remove("show");
+      noteCtx = null;
+    }
+
+    $closeModalBtn.addEventListener("click", closeModal);
+    $modalBack.addEventListener("click", (e)=>{ if(e.target === $modalBack) closeModal(); });
+    window.addEventListener("keydown", (e)=>{ if(e.key === "Escape" && $modalBack.classList.contains("show")) closeModal(); });
+
+    $saveNoteBtn.addEventListener("click", () => {
+      if(!noteCtx) return;
+      ensureStateBuckets();
+      state.notes[noteCtx.key] = $noteTextarea.value || "";
+      saveState(state);
+      setUpdated();
+      closeModal();
+      render();
+    });
+
+    $deleteNoteBtn.addEventListener("click", () => {
+      if(!noteCtx) return;
+      ensureStateBuckets();
+      delete state.notes[noteCtx.key];
+      saveState(state);
+      setUpdated();
+      closeModal();
+      render();
+    });
+
+    // ---- Export ----
+    function buildExportText(service){
+      const overall = countService(service);
+      const header =
+        "GRAHAM DRONE OPS — " + service.name + "\\n" +
+        (service.tagline ? service.tagline + "\\n" : "") +
+        "Progress: " + overall.done + "/" + overall.total + " (" + pct(overall.done, overall.total) + "%)\\n" +
+        "Updated: " + formatTimestamp(getUpdated()) + "\\n\\n";
+
+      let body = "";
+      for(const cat of service.categories){
+        const cc = countCategory(service, cat);
+        body += cat.name + " — " + cc.done + "/" + cc.total + "\\n";
+        for(const shot of cat.shots){
+          const k = keyFor(service.id, cat.name, shot);
+          const mark = state.checks[k] ? "[x]" : "[ ]";
+          const note = (state.notes && state.notes[k]) ? String(state.notes[k]).trim() : "";
+          body += "  " + mark + " " + shot + (note ? "  — Note: " + note.replaceAll(/\\s+/g," ").slice(0, 240) : "") + "\\n";
+        }
+        body += "\\n";
+      }
+      return header + body.trim() + "\\n";
+    }
+
+    async function copyToClipboard(text){
+      try{
+        await navigator.clipboard.writeText(text);
+        return true;
+      }catch{
+        // fallback
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        try{
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          return true;
+        }catch{
+          document.body.removeChild(ta);
+          return false;
+        }
+      }
+    }
+
+    $exportBtn.addEventListener("click", async () => {
+      const service = getServiceById(currentServiceId);
+      const text = buildExportText(service);
+      const ok = await copyToClipboard(text);
+      if(ok){
+        $exportBtn.textContent = "Exported!";
+        setTimeout(()=> $exportBtn.textContent = "Export (Copy)", 900);
+      }else{
+        alert("Could not copy to clipboard. You can still manually copy from the console if needed.");
+        console.log(text);
+      }
+    });
+
+    // ---- Print ----
+    $printBtn.addEventListener("click", () => window.print());
+
+    // ---- Clear ----
+    function clearService(serviceId){
+      ensureStateBuckets();
+      const service = getServiceById(serviceId);
+      for(const cat of service.categories){
+        for(const shot of cat.shots){
+          const k = keyFor(service.id, cat.name, shot);
+          delete state.checks[k];
+          delete state.notes[k];
+        }
+      }
+      saveState(state);
+      setUpdated();
+      render();
+    }
+
+    function clearEverything(){
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(STORAGE_UPDATED_KEY);
+      localStorage.removeItem(STORAGE_OPEN_KEY);
+      state = loadState();
+      openCats = loadOpenCats();
+      setUpdated();
+      render();
+    }
+
+    $clearServiceBtn.addEventListener("click", () => {
+      const service = getServiceById(currentServiceId);
+      const ok = confirm("Clear all checks and notes for '" + service.name + "'?");
+      if(ok) clearService(service.id);
+    });
+
+    $clearAllBtn.addEventListener("click", () => {
+      const ok = confirm("Clear EVERYTHING for all services (checks + notes)?");
+      if(ok) clearEverything();
+    });
+
+    // ---- Init ----
+    function init(){
+      computeLibraryStats();
+      populateServices();
+      currentServiceId = getCurrentServiceId();
+      $serviceSelect.addEventListener("change", () => setCurrentService($serviceSelect.value));
+      if(!getUpdated()) localStorage.setItem(STORAGE_UPDATED_KEY, nowISO());
+      render();
+    }
+    init();
+
